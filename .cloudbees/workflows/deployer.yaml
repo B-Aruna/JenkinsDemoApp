@@ -16,22 +16,15 @@ jobs:
     steps:
       - name: Deploy Component1 to Preprod
         kind: deploy
-        if: ${{ fromJSON(inputs.manifest)['jenkins-demo5']['jenkins-demo5'].deploy }}
+        if: ${{ fromJSON(inputs.manifest)['jenkins-demo14']['jenkins-demo14'].deploy }}
         uses: cloudbees-io/register-deployed-artifact@v2
         with:
-          artifact-id: ${{ fromJSON(inputs.manifest)['jenkins-demo5']['jenkins-demo5'].id }}
+          artifact-id: ${{ fromJSON(inputs.manifest)['jenkins-demo14']['jenkins-demo14'].id }}
           target-environment: ${{ inputs.environment }}
       - name: Deploy Component3 to Preprod
         kind: deploy
-        if: ${{ fromJSON(inputs.manifest)['jenkins-demo17']['jenkins-demo17'].deploy }}
+        if: ${{ fromJSON(inputs.manifest)['jenkins-demo15']['jenkins-demo15'].deploy }}
         uses: cloudbees-io/register-deployed-artifact@v2
         with:
-          artifact-id: ${{ fromJSON(inputs.manifest)['jenkins-demo17']['jenkins-demo17'].id }}
-          target-environment: ${{ inputs.environment }}
-      - name: Deploy Component4 to Preprod
-        kind: deploy
-        if: ${{ fromJSON(inputs.manifest)['jenkins-demo']['jenkins-demo'].deploy }}
-        uses: cloudbees-io/register-deployed-artifact@v2
-        with:
-          artifact-id: ${{ fromJSON(inputs.manifest)['jenkins-demo']['jenkins-demo'].id }}
+          artifact-id: ${{ fromJSON(inputs.manifest)['jenkins-demo15']['jenkins-demo15'].id }}
           target-environment: ${{ inputs.environment }}
